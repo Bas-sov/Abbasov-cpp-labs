@@ -15,6 +15,7 @@ public:
 	std::string getName() const;
 	double getLength() const;
 	int getDiameter() const;
+	double getPerformance() const;
 	void inputForConnection(int d);
 	bool getUnderRepair() const;
 	void editUnderRepair();

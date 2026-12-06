@@ -1,6 +1,7 @@
 #include "Pipe.h"
 #include <iostream>
 #include <fstream>
+#include <cmath>
 #include "Utils.h"
 
 using namespace std;
@@ -28,6 +29,14 @@ double Pipe::getLength() const
 int Pipe::getDiameter() const
 {
 	return diameter;
+}
+
+double Pipe::getPerformance() const
+{
+	if (underRepair) {
+		return 0;
+	}
+	return 0.0384 * sqrt(pow(diameter * 0.001, 5) / (length * 1000)) * 60 * 60 * 24; // в м³/сут
 }
 
 void Pipe::inputForConnection(int d)

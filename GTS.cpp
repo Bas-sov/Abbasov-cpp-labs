@@ -3,7 +3,6 @@
 #include <vector>
 #include <queue>
 #include <algorithm>
-#include <cmath>
 #include <limits>
 #include "GTS.h"
 #include "Utils.h"
@@ -335,21 +334,52 @@ void GTS::max_performance()
 		cout << "Предупреждение: в газотранспортной сети отсутствуют объекты" << endl;
 		return;
 	}
-	double max_performance = 0;
-	for (const auto& [key, item] : connections) {
-		if (!pipes[key].getUnderRepair()) {
-			max_performance = std::max(
-				max_performance,
-				0.0384 * std::sqrt(
-					pow(pipes[key].getDiameter() * 0.001, 5) / (pipes[key].getLength() * 1000)
-				)
-			);
-		}
-		else {
-			continue;
-		}
+	int sourceID = inputStationId("Введите ID станции-источника: ");
+	int sinkID = inputStationId("Введите ID станции-стока: ", sourceID);
+
+	unordered_map<int, unordered_map<int, double>> capacity = {}; // id КС -> {id соседней КС -> остаточная производительность}
+	for (const auto& [pipeID, item] : connections) {
+		capacity[item.first][item.second] += pipes[pipeID].getPerformance(); // параллельные трубы складываются
+		capacity[item.second][item.first] += 0; // обратное ребро остаточной сети
 	}
-	cout << format("{:.5f}", max_performance * 60 * 60 * 24) << " м³/сут" << endl;
+
+	double maxFlow = 0;
+	while (true) {
+		unordered_map<int, int> previous = {}; // id КС -> предыдущая КС на пути
+		queue<int> ready = {};
+		previous[sourceID] = sourceID;
+		ready.push(sourceID);
+		while (!ready.empty() && previous.count(sinkID) == 0) {
+			int current = ready.front();
+			ready.pop();
+			for (const auto& [next, residual] : capacity[current]) {
+				if (residual > 0 && previous.count(next) == 0) {
+					previous[next] = current;
+					ready.push(next);
+				}
+			}
+		}
+
+		if (previous.count(sinkID) == 0) {
+			break;
+		}
+
+		// узкое место: минимальный остаток на найденном пути
+		double bottleneck = numeric_limits<double>::infinity();
+		for (int cs = sinkID; cs != sourceID; cs = previous[cs]) {
+			bottleneck = std::min(bottleneck, capacity[previous[cs]][cs]);
+		}
+
+		// пропускаем поток: прямое ребро уменьшаем, обратное увеличиваем
+		for (int cs = sinkID; cs != sourceID; cs = previous[cs]) {
+			capacity[previous[cs]][cs] -= bottleneck;
+			capacity[cs][previous[cs]] += bottleneck;
+		}
+		maxFlow += bottleneck;
+	}
+
+	cout << "Максимальный поток из КС " << sourceID << " в КС " << sinkID << ": ";
+	cout << format("{:.2f}", maxFlow) << " м³/сут" << endl;
 }
 
 void GTS::shortest_path()
