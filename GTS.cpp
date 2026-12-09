@@ -252,7 +252,7 @@ void GTS::connect()
 	int inputCSID = inputStationId("Введите ID станции входа: ");
 	int outputCSID = inputStationId("Введите ID станции выхода: ", inputCSID);
 	int pipeDiameter = 0;
-	readValidNumber(pipeDiameter, "Введите диаметр трубы: ", 1);
+	readValidDiameter(pipeDiameter, "Введите диаметр трубы ");
 	int pipeID = findOrCreatePipe(pipeDiameter);
 	connections.emplace(pipeID, pair{ inputCSID, outputCSID });
 	cout << "Станция " << inputCSID << " соединена со станцией " << outputCSID << " трубой " << pipeID << endl;

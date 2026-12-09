@@ -6,6 +6,32 @@
 
 using namespace std;
 
+bool isValidDiameter(int diameter)
+{
+	for (int validDiameter : PIPE_DIAMETERS) {
+		if (diameter == validDiameter) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void readValidDiameter(int& diameter, const std::string& prompt)
+{
+	string fullPrompt = prompt + "(";
+	for (size_t i = 0; i < PIPE_DIAMETERS.size(); i++) {
+		fullPrompt += to_string(PIPE_DIAMETERS[i]);
+		fullPrompt += (i + 1 < PIPE_DIAMETERS.size()) ? ", " : " мм): ";
+	}
+	while (true) {
+		readValidNumber(diameter, fullPrompt, PIPE_DIAMETERS.front(), PIPE_DIAMETERS.back());
+		if (isValidDiameter(diameter)) {
+			break;
+		}
+		cout << "Ошибка: такого диаметра нет среди допустимых" << endl;
+	}
+}
+
 int Pipe::getID() const
 {
 	return id;
@@ -61,7 +87,7 @@ std::istream& operator>>(istream& in, Pipe& p)
 {
 	readValidName(p.name, "Введите название трубы: ");
 	readValidNumber(p.length, "Введите длину трубы (в километрах): ", 1.0);
-	readValidNumber(p.diameter, "Введите диаметр трубы (в миллиметрах): ", 1);
+	readValidDiameter(p.diameter, "Введите диаметр трубы ");
 	readValidNumber(p.underRepair, "Введите состояние трубы (1 - на ремонте, 0 - в рабочем состоянии): ", false, true);
 	return in;
 }

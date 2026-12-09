@@ -1,5 +1,11 @@
 #pragma once
 #include <string>
+#include <array>
+
+// допустимые наружные диаметры труб магистральных газопроводов, мм (по возрастанию)
+const std::array<int, 5> PIPE_DIAMETERS = { 530, 720, 1020, 1220, 1420 };
+
+void readValidDiameter(int& diameter, const std::string& prompt);
 
 class Pipe
 {
