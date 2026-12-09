@@ -19,7 +19,7 @@ int main() {
 	GTS gts;
 	while (true) {
 		int action;
-		readValidNumber(action, menu, 0, 12);
+		readValidNumber(std::cin, action, menu, 0, 12);
 		if (action == 0) {
 			return 0;
 		}

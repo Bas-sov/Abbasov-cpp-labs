@@ -32,14 +32,15 @@ void Station::editTotalWorkingShops(double workshopPercentage)
 
 std::istream& operator>>(istream& in, Station& cs)
 {
-	readValidName(cs.name, "Введите название станции: ");
-	readValidNumber(cs.totalShops, "Введите количество цехов: ", 1);
-	readValidNumber(cs.totalWorkingShops, "Введите количество рабочих цехов: ", 0, cs.totalShops);
-	readValidNumber(cs.classStation, "Введите класс станции (a,b,c): ", 'a', 'c');
+	readValidName(in, cs.name, "Введите название станции: ");
+	readValidNumber(in, cs.totalShops, "Введите количество цехов: ", 1);
+	readValidNumber(in, cs.totalWorkingShops, "Введите количество рабочих цехов: ", 0, cs.totalShops);
+	readValidNumber(in, cs.classStation, "Введите класс станции (a,b,c): ", 'a', 'c');
 	return in;
 }
 
-std::ifstream& operator>>(ifstream& inF, Station& cs) {
+std::ifstream& operator>>(ifstream& inF, Station& cs)
+{
 	inF >> cs.id;
 	inF.ignore(100, '\n');
 	getline(inF, cs.name);

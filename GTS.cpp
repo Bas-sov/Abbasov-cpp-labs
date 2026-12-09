@@ -40,7 +40,7 @@ void GTS::editPipes(const std::vector<int>& result)
 void GTS::editStations(const std::vector<int>& result)
 {
 	double workshopPercentage = 0;
-	readValidNumber(workshopPercentage, "Введите процент рабочих цехов от общего кол-ва цехов: ", 0.0, 100.0);
+	readValidNumber(std::cin, workshopPercentage, "Введите процент рабочих цехов от общего кол-ва цехов: ", 0.0, 100.0);
 	for (const auto& i : result) {
 		css[i].editTotalWorkingShops(workshopPercentage);
 	}
@@ -92,7 +92,7 @@ void GTS::deletePipes(const std::vector<int>& result)
 		if (isPipeConnected(id)) {
 			cout << "\nПредупреждение: Труба с ID " << id << " подключена к газотранспортной сети" << endl;
 			int choice;
-			readValidNumber(choice, "Удалить трубу с ID и соответствующее соединение? (1 - да, 0 - нет) : ", 0, 1);
+			readValidNumber(std::cin, choice, "Удалить трубу с ID и соответствующее соединение? (1 - да, 0 - нет) : ", 0, 1);
 			if (choice == 1) {
 				connections.erase(id);
 				pipes.erase(id);
@@ -115,7 +115,7 @@ void GTS::deleteStations(const std::vector<int>& result)
 		if (isStationConnected(id)) {
 			int choice;
 			cout << "\nПредупреждение: Станция с ID " << id << " подключена к газотранспортной сети" << endl;
-			readValidNumber(choice, "Удалить станцию с ID и соответствующее соединение? (1 - да, 0 - нет) : ", 0, 1);
+			readValidNumber(std::cin, choice, "Удалить станцию с ID и соответствующее соединение? (1 - да, 0 - нет) : ", 0, 1);
 			if (choice == 1) {
 				vector<int> toErase = {};
 				for (const auto& [key, value] : connections) {
@@ -154,7 +154,7 @@ int GTS::inputStationId(const std::string& prompt, int excludeID) const
 {
 	int csID;
 	while (true) {
-		readValidNumber(csID, prompt, 1);
+		readValidNumber(std::cin, csID, prompt, 1);
 		if (css.count(csID) == 0) {
 			cout << "Станции с таким ID не существует" << endl;
 		}
@@ -191,7 +191,7 @@ void GTS::searchPipes()
 	std::vector<int> foundPipes;
 	int value = {};
 
-	readValidNumber(value, "Найти по: 1-названию, 2-признаку «в ремонте»: ", 1, 2);
+	readValidNumber(std::cin, value, "Найти по: 1-названию, 2-признаку «в ремонте»: ", 1, 2);
 	if (value == 1) {
 		searchByName(pipes, foundPipes);
 	}
@@ -199,12 +199,12 @@ void GTS::searchPipes()
 		searchByValue(pipes, foundPipes, "Введите 1-труба на ремонте, 0-труба в рабочем состоянии: ", false, true, checkByRepair);
 	}
 
-	readValidNumber(value, "Уточнить: 1-все найденные, 2-конкретные id: ", 1, 2);
+	readValidNumber(std::cin, value, "Уточнить: 1-все найденные, 2-конкретные id: ", 1, 2);
 	if (value == 2) {
 		foundPipes = inputSpecificIDs(pipes, foundPipes);
 	}
 
-	readValidNumber(value, "Действие: 1-удалить, 2-редактировать: ", 1, 2);
+	readValidNumber(std::cin, value, "Действие: 1-удалить, 2-редактировать: ", 1, 2);
 	if (value == 1) {
 		deletePipes(foundPipes);
 	}
@@ -221,7 +221,7 @@ void GTS::searchStations()
 	}
 	std::vector<int> foundStations;
 	int value = {};
-	readValidNumber(value, "Найти по: 1-названию, 2-по проценту незадействованных цехов: ", 1, 2);
+	readValidNumber(std::cin, value, "Найти по: 1-названию, 2-по проценту незадействованных цехов: ", 1, 2);
 	if (value == 1) {
 		searchByName(css, foundStations);
 	}
@@ -229,12 +229,12 @@ void GTS::searchStations()
 		searchByValue(css, foundStations, "Введите процент незадействованных цехов (<=): ", 0.0, 100.0, checkByWorkshops);
 	}
 
-	readValidNumber(value, "Уточнить: 1-все найденные, 2-конкретные id: ", 1, 2);
+	readValidNumber(std::cin, value, "Уточнить: 1-все найденные, 2-конкретные id: ", 1, 2);
 	if (value == 2) {
 		foundStations = inputSpecificIDs(css, foundStations);
 	}
 
-	readValidNumber(value, "Действие: 1-удалить, 2-редактировать: ", 1, 2);
+	readValidNumber(std::cin, value, "Действие: 1-удалить, 2-редактировать: ", 1, 2);
 	if (value == 1) {
 		deleteStations(foundStations);
 	}
@@ -252,7 +252,7 @@ void GTS::connect()
 	int inputCSID = inputStationId("Введите ID станции входа: ");
 	int outputCSID = inputStationId("Введите ID станции выхода: ", inputCSID);
 	int pipeDiameter = 0;
-	readValidDiameter(pipeDiameter, "Введите диаметр трубы ");
+	readValidDiameter(std::cin, pipeDiameter, "Введите диаметр трубы ");
 	int pipeID = findOrCreatePipe(pipeDiameter);
 	connections.emplace(pipeID, pair{ inputCSID, outputCSID });
 	cout << "Станция " << inputCSID << " соединена со станцией " << outputCSID << " трубой " << pipeID << endl;
@@ -266,7 +266,7 @@ void GTS::disconnect()
 	}
 	while (true) {
 		int pipeID;
-		readValidNumber(pipeID, "Введите ID трубы: ", 1);
+		readValidNumber(std::cin, pipeID, "Введите ID трубы: ", 1);
 		if (isPipeConnected(pipeID)) {
 			cout << "Газотранспортная сеть " << connections[pipeID].first << "->" << connections[pipeID].second << " отсоединена" << endl;
 			connections.erase(pipeID);
@@ -399,8 +399,8 @@ void GTS::shortest_path()
 	}
 
 	constexpr double INF = numeric_limits<double>::infinity();
-	unordered_map<int, double> dist = {};              // id КС -> текущее кратчайшее расстояние от start до него
-	unordered_map<int, pair<int, int>> previous = {};  // id КС -> {предыдущая КС, труба}
+	unordered_map<int, double> dist = {}; // id КС -> текущее кратчайшее расстояние от start до него
+	unordered_map<int, pair<int, int>> previous = {}; // id КС -> {предыдущая КС, труба}
 	for (const auto& [csID, station] : css) {
 		dist[csID] = INF;
 	}
@@ -448,5 +448,6 @@ void GTS::shortest_path()
 	for (size_t i = 0; i < pathPipes.size(); i++) {
 		cout << " (" << pathPipes[i] << ") " << path[i + 1];
 	}
-	cout << endl << "Длина пути: " << format("{:.2f}", dist[endID]) << " км" << endl;
+	cout << endl
+		 << "Длина пути: " << format("{:.2f}", dist[endID]) << " км" << endl;
 }

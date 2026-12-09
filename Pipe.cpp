@@ -16,7 +16,7 @@ bool isValidDiameter(int diameter)
 	return false;
 }
 
-void readValidDiameter(int& diameter, const std::string& prompt)
+void readValidDiameter(std::istream& in, int& diameter, const std::string& prompt)
 {
 	string fullPrompt = prompt + "(";
 	for (size_t i = 0; i < PIPE_DIAMETERS.size(); i++) {
@@ -24,14 +24,13 @@ void readValidDiameter(int& diameter, const std::string& prompt)
 		fullPrompt += (i + 1 < PIPE_DIAMETERS.size()) ? ", " : " мм): ";
 	}
 	while (true) {
-		readValidNumber(diameter, fullPrompt, PIPE_DIAMETERS.front(), PIPE_DIAMETERS.back());
+		readValidNumber(in, diameter, fullPrompt, PIPE_DIAMETERS.front(), PIPE_DIAMETERS.back());
 		if (isValidDiameter(diameter)) {
 			break;
 		}
 		cout << "Ошибка: такого диаметра нет среди допустимых" << endl;
 	}
 }
-
 int Pipe::getID() const
 {
 	return id;
@@ -67,8 +66,8 @@ double Pipe::getPerformance() const
 
 void Pipe::inputForConnection(int d)
 {
-	readValidName(name, "Введите название трубы: ");
-	readValidNumber(length, "Введите длину трубы (в километрах): ", 1.0);
+	readValidName(cin, name, "Введите название трубы: ");
+	readValidNumber(cin, length, "Введите длину трубы (в километрах): ", 1.0);
 	diameter = d;
 	underRepair = false;
 }
@@ -85,14 +84,15 @@ void Pipe::editUnderRepair()
 
 std::istream& operator>>(istream& in, Pipe& p)
 {
-	readValidName(p.name, "Введите название трубы: ");
-	readValidNumber(p.length, "Введите длину трубы (в километрах): ", 1.0);
-	readValidDiameter(p.diameter, "Введите диаметр трубы ");
-	readValidNumber(p.underRepair, "Введите состояние трубы (1 - на ремонте, 0 - в рабочем состоянии): ", false, true);
+	readValidName(in, p.name, "Введите название трубы: ");
+	readValidNumber(in, p.length, "Введите длину трубы (в километрах): ", 1.0);
+	readValidDiameter(in, p.diameter, "Введите диаметр трубы ");
+	readValidNumber(in, p.underRepair, "Введите состояние трубы (1 - на ремонте, 0 - в рабочем состоянии): ", false, true);
 	return in;
 }
 
-std::ifstream& operator>>(ifstream& inF, Pipe& p) {
+std::ifstream& operator>>(ifstream& inF, Pipe& p)
+{
 	inF >> p.id;
 	inF.ignore(100, '\n');
 	getline(inF, p.name);
@@ -102,7 +102,8 @@ std::ifstream& operator>>(ifstream& inF, Pipe& p) {
 	return inF;
 }
 
-std::ostream& operator << (ostream& out, const Pipe& p) {
+std::ostream& operator<<(ostream& out, const Pipe& p)
+{
 	out << "ID трубы: " << p.id << endl;
 	out << "Название трубы: " << p.name << endl;
 	out << "Длина трубы: " << p.length << " км" << endl;
@@ -111,7 +112,8 @@ std::ostream& operator << (ostream& out, const Pipe& p) {
 	return out;
 }
 
-std::ofstream& operator << (ofstream& outF, const Pipe& p) {
+std::ofstream& operator<<(ofstream& outF, const Pipe& p)
+{
 	outF << p.id << endl;
 	outF << p.name << endl;
 	outF << p.length << endl;
