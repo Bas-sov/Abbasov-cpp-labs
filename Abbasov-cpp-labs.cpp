@@ -2,12 +2,15 @@
 #include "GTS.h"
 #include <chrono>
 #include <format>
+#include <filesystem>
 
 using namespace std;
 
 int main() {
 	string time = std::format("{:%d_%m_%Y %H_%M_%OS}", std::chrono::system_clock::now());
-	ofstream logfile("Logs\\log_" + time + ".txt");
+	std::error_code error;
+	std::filesystem::create_directory("Logs", error); // папка может уже существовать
+	ofstream logfile("Logs/log_" + time + ".txt");
 	redirect_output_wrapper cerr_out(cerr);
 	if (logfile) {
 		cerr_out.redirect(logfile);

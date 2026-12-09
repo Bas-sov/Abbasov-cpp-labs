@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <unordered_map>
+#include <algorithm>
 #include "Pipe.h"
 #include "Station.h"
 #include "Utils.h"
