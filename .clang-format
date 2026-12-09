@@ -1,0 +1,38 @@
+# Стиль кода проекта: табуляция, фигурная скобка функции и класса на новой строке,
+# у if/for/while — на той же строке, else — с новой строки
+BasedOnStyle: Microsoft
+Language: Cpp
+Standard: c++20
+
+UseTab: ForContinuationAndIndentation
+ContinuationIndentWidth: 4
+AlignOperands: DontAlign
+AlignTrailingComments: false
+IndentWidth: 4
+TabWidth: 4
+ColumnLimit: 0
+AccessModifierOffset: -4
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterClass: true
+  AfterFunction: true
+  AfterStruct: true
+  AfterControlStatement: Never
+  AfterEnum: true
+  AfterNamespace: false
+  BeforeElse: true
+  BeforeCatch: false
+  SplitEmptyFunction: false
+
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+PointerAlignment: Left
+SpaceBeforeParens: ControlStatements
+Cpp11BracedListStyle: false
+SortIncludes: Never
+MaxEmptyLinesToKeep: 1
