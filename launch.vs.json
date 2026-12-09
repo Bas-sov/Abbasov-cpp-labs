@@ -1,0 +1,13 @@
+{
+  "version": "0.2.1",
+  "defaults": {},
+  "configurations": [
+    {
+      "type": "default",
+      "project": "CMakeLists.txt",
+      "projectTarget": "gts.exe",
+      "name": "gts.exe",
+      "currentDir": "${workspaceRoot}"
+    }
+  ]
+}
