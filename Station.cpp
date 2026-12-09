@@ -22,7 +22,7 @@ std::string Station::getName() const
 
 double Station::getUnusedWorkshops() const
 {
-	return 100 * (totalShops - totalWorkingShops) / totalShops;
+	return 100.0 * (totalShops - totalWorkingShops) / totalShops;
 }
 
 void Station::editTotalWorkingShops(double workshopPercentage)
